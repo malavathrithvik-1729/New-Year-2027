@@ -1,0 +1,1762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PROJECT: BHAVISHYA 2027 – AI Future Prediction</title>
+  <!-- Google Fonts for futuristic sci-fi aesthetics and clean readability -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       CSS VARIABLES & RESET
+       ========================================================================== */
+    :root {
+      --neon-blue: #00f3ff;
+      --neon-purple: #bc13fe;
+      --neon-red: #ff1e42;
+      --neon-gold: #ffd700;
+      --bg-dark: #060612;
+      --card-bg: rgba(14, 16, 36, 0.72);
+      --border-glow: rgba(0, 243, 255, 0.35);
+      --text-main: #f0f6ff;
+      --text-muted: #9aa7c7;
+      --font-display: 'Orbitron', sans-serif;
+      --font-body: 'Inter', sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background-image:
+        radial-gradient(circle at 15% 20%, rgba(188, 19, 254, 0.18), transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(0, 243, 255, 0.16), transparent 42%),
+        linear-gradient(180deg, #04040c 0%, #090b1d 50%, #050510 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    /* Subtle futuristic grid overlay */
+    .cyber-grid {
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0, 243, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(188, 19, 254, 0.04) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ==========================================================================
+       SCREEN MANAGEMENT & TRANSITIONS
+       ========================================================================== */
+    .screen {
+      display: none;
+      width: 100%;
+      min-height: 100vh;
+      padding: 2rem 1rem;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      position: relative;
+      z-index: 2;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    .screen.active {
+      display: flex;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Glassmorphism Container */
+    .glass-panel {
+      width: 100%;
+      max-width: 720px;
+      background: var(--card-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-glow);
+      border-radius: 24px;
+      padding: 2.25rem 1.75rem;
+      box-shadow:
+        0 0 35px rgba(0, 243, 255, 0.12),
+        0 0 70px rgba(188, 19, 254, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      text-align: center;
+    }
+
+    .glass-panel.wide {
+      max-width: 1060px;
+    }
+
+    /* Typography */
+    .neon-title {
+      font-family: var(--font-display);
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, var(--neon-blue), #ffffff, var(--neon-purple));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 24px rgba(0, 243, 255, 0.35);
+      line-height: 1.2;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: clamp(0.95rem, 2.2vw, 1.15rem);
+      margin-top: 0.75rem;
+      letter-spacing: 0.04em;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      color: var(--neon-blue);
+      border: 1px solid rgba(0, 243, 255, 0.45);
+      background: rgba(0, 243, 255, 0.08);
+      margin-bottom: 1.25rem;
+    }
+
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--neon-blue);
+      box-shadow: 0 0 10px var(--neon-blue);
+      animation: pulse 1.5s infinite;
+    }
+
+    /* Inputs & Buttons */
+    .input-group {
+      margin: 2rem auto 1rem;
+      max-width: 420px;
+      text-align: left;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--neon-blue);
+      margin-bottom: 0.5rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .neon-input {
+      width: 100%;
+      padding: 0.95rem 1.2rem;
+      border-radius: 14px;
+      border: 1.5px solid rgba(0, 243, 255, 0.35);
+      background: rgba(5, 8, 24, 0.85);
+      color: #fff;
+      font-size: 1rem;
+      font-family: var(--font-body);
+      outline: none;
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+
+    .neon-input:focus {
+      border-color: var(--neon-blue);
+      box-shadow: 0 0 18px rgba(0, 243, 255, 0.35);
+    }
+
+    .error-msg {
+      color: #ff5c7c;
+      font-size: 0.85rem;
+      margin-top: 0.5rem;
+      min-height: 1.2rem;
+      font-weight: 500;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.95rem 2rem;
+      border-radius: 14px;
+      border: none;
+      cursor: pointer;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.92rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: transform 0.2s ease, box-shadow 0.25s ease, filter 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
+      color: #050510;
+      box-shadow: 0 0 22px rgba(0, 243, 255, 0.4), 0 0 40px rgba(188, 19, 254, 0.25);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 30px rgba(0, 243, 255, 0.65), 0 0 50px rgba(188, 19, 254, 0.4);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--neon-blue);
+      border: 1px solid rgba(0, 243, 255, 0.45);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(0, 243, 255, 0.14);
+      transform: translateY(-2px);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      justify-content: center;
+      margin-top: 1.5rem;
+    }
+
+    .privacy-note {
+      margin-top: 1.25rem;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* ==========================================================================
+       SCREEN 2: CAMERA & UPLOAD
+       ========================================================================== */
+    .media-frame {
+      position: relative;
+      width: 100%;
+      max-width: 420px;
+      aspect-ratio: 4 / 3;
+      margin: 1.5rem auto;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #03040c;
+      border: 2px solid rgba(0, 243, 255, 0.5);
+      box-shadow: 0 0 28px rgba(0, 243, 255, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .media-frame video,
+    .media-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .media-frame video.mirrored {
+      transform: scaleX(-1);
+    }
+
+    .camera-fallback {
+      padding: 1.5rem;
+      text-align: center;
+      color: var(--text-muted);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .camera-fallback.active {
+      display: flex;
+    }
+
+    .file-upload-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1.5rem;
+      border-radius: 12px;
+      background: rgba(188, 19, 254, 0.16);
+      border: 1.5px dashed var(--neon-purple);
+      color: #fff;
+      font-family: var(--font-display);
+      font-size: 0.82rem;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .file-upload-label:hover {
+      background: rgba(188, 19, 254, 0.28);
+      transform: translateY(-2px);
+    }
+
+    #fileInput {
+      display: none;
+    }
+
+    #capturedSection {
+      display: none;
+      margin-top: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    #capturedSection.active {
+      display: block;
+    }
+
+    /* ==========================================================================
+       SCREEN 3: FUTURISTIC SCANNING
+       ========================================================================== */
+    .scan-container {
+      position: relative;
+      width: 100%;
+      max-width: 340px;
+      aspect-ratio: 3 / 4;
+      margin: 1.5rem auto;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 2px solid var(--neon-blue);
+      box-shadow:
+        0 0 30px rgba(0, 243, 255, 0.4),
+        0 0 60px rgba(188, 19, 254, 0.3),
+        inset 0 0 25px rgba(0, 243, 255, 0.25);
+      background: #02030a;
+    }
+
+    .scan-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: contrast(1.08) saturate(1.15);
+    }
+
+    /* Corner HUD brackets */
+    .corner {
+      position: absolute;
+      width: 26px;
+      height: 26px;
+      border: 3px solid var(--neon-blue);
+      z-index: 4;
+    }
+    .corner.tl { top: 10px; left: 10px; border-right: none; border-bottom: none; }
+    .corner.tr { top: 10px; right: 10px; border-left: none; border-bottom: none; }
+    .corner.bl { bottom: 10px; left: 10px; border-right: none; border-top: none; }
+    .corner.br { bottom: 10px; right: 10px; border-left: none; border-top: none; }
+
+    /* Animated horizontal laser scan line */
+    .scan-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, transparent, var(--neon-blue), #ffffff, var(--neon-purple), transparent);
+      box-shadow: 0 0 18px var(--neon-blue), 0 0 35px var(--neon-purple);
+      z-index: 3;
+      animation: scanMove 2.2s ease-in-out infinite;
+    }
+
+    /* Floating scan particles */
+    .scan-particles {
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(2px 2px at 20% 30%, #00f3ff, transparent),
+        radial-gradient(2px 2px at 70% 20%, #bc13fe, transparent),
+        radial-gradient(2px 2px at 40% 70%, #ffffff, transparent),
+        radial-gradient(2px 2px at 80% 60%, #00f3ff, transparent),
+        radial-gradient(2px 2px at 15% 80%, #bc13fe, transparent);
+      opacity: 0.7;
+      animation: particlesFloat 4s linear infinite;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .scan-status {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      color: var(--neon-blue);
+      letter-spacing: 0.06em;
+      min-height: 1.5rem;
+      margin-top: 1rem;
+    }
+
+    .progress-track {
+      width: 100%;
+      max-width: 440px;
+      height: 12px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      margin: 0.9rem auto 0.5rem;
+      overflow: hidden;
+      border: 1px solid rgba(0, 243, 255, 0.3);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--neon-blue), var(--neon-purple));
+      box-shadow: 0 0 14px var(--neon-blue);
+      transition: width 0.12s linear;
+    }
+
+    .progress-percent {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    /* ==========================================================================
+       SCREEN 4: FUTURE PREDICTION DASHBOARD
+       ========================================================================== */
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.1rem;
+      margin-top: 1.75rem;
+    }
+
+    .stat-card {
+      background: rgba(8, 12, 30, 0.8);
+      border: 1px solid var(--card-accent, var(--neon-blue));
+      border-radius: 18px;
+      padding: 1.25rem 1.15rem;
+      text-align: left;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 0 22px color-mix(in srgb, var(--card-accent, var(--neon-blue)) 22%, transparent);
+    }
+
+    .stat-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--card-accent, var(--neon-blue));
+      box-shadow: 0 0 12px var(--card-accent, var(--neon-blue));
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .stat-value {
+      font-family: var(--font-display);
+      font-size: clamp(1.15rem, 2.5vw, 1.55rem);
+      font-weight: 800;
+      color: var(--card-accent, #fff);
+      margin: 0.6rem 0 0.75rem;
+      word-break: break-word;
+    }
+
+    .stat-bar-bg {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .stat-bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: var(--card-accent, var(--neon-blue));
+      box-shadow: 0 0 10px var(--card-accent, var(--neon-blue));
+      transition: width 0.14s ease-out;
+    }
+
+    /* Dashboard warning / instability states (40s - 45s) */
+    .glass-panel.warning-mode {
+      border-color: var(--neon-red);
+      box-shadow:
+        0 0 40px rgba(255, 30, 66, 0.45),
+        0 0 80px rgba(255, 30, 66, 0.25),
+        inset 0 0 28px rgba(255, 30, 66, 0.18);
+      animation: dashboardFlicker 0.28s infinite, screenShake 0.45s infinite;
+    }
+
+    .glass-panel.warning-mode .stat-card {
+      border-color: rgba(255, 30, 66, 0.75);
+      box-shadow: 0 0 18px rgba(255, 30, 66, 0.3);
+    }
+
+    .dashboard-status.warning-text {
+      color: var(--neon-red) !important;
+      text-shadow: 0 0 14px rgba(255, 30, 66, 0.75);
+      animation: pulse 0.55s infinite;
+    }
+
+    /* ==========================================================================
+       SCREEN 5: SYSTEM CRASH PRANK
+       ========================================================================== */
+    #screenCrash {
+      background: radial-gradient(circle at center, rgba(160, 0, 20, 0.45) 0%, #110004 65%, #050002 100%);
+      animation: redFlashBg 1.1s infinite;
+    }
+
+    /* ==========================================================================
+       SCREEN 5: SYSTEM CRASH PRANK
+       ========================================================================== */
+    #screenCrash {
+      background: radial-gradient(circle at center, rgba(160, 0, 20, 0.45) 0%, #110004 65%, #050002 100%);
+    }
+
+    .crash-panel {
+      width: 100%;
+      max-width: 720px;
+      border: 2px solid var(--neon-red);
+      border-radius: 20px;
+      padding: 2.5rem 1.75rem;
+      background: rgba(20, 2, 6, 0.9);
+      box-shadow: 0 0 50px rgba(255, 30, 66, 0.45), inset 0 0 30px rgba(255, 30, 66, 0.15);
+      text-align: center;
+      animation: screenShake 0.4s infinite;
+    }
+
+    .warning-icon {
+      font-size: 4rem;
+      line-height: 1;
+      margin-bottom: 1rem;
+      filter: drop-shadow(0 0 18px var(--neon-red));
+      animation: pulse 0.7s infinite;
+    }
+
+    .crash-heading {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 4.5vw, 2.5rem);
+      font-weight: 900;
+      color: var(--neon-red);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      text-shadow: 2px 0 #00f3ff, -2px 0 #ff0055, 0 0 24px rgba(255, 30, 66, 0.8);
+      animation: glitchText 0.8s infinite;
+    }
+
+    .crash-log {
+      margin: 1.75rem auto;
+      max-width: 520px;
+      text-align: left;
+      background: rgba(0, 0, 0, 0.65);
+      border: 1px solid rgba(255, 30, 66, 0.5);
+      border-radius: 12px;
+      padding: 1.15rem 1.25rem;
+      font-family: 'Courier New', Courier, monospace;
+      color: #ff8a9b;
+      font-size: 0.95rem;
+      min-height: 145px;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .crash-reason {
+      font-family: var(--font-display);
+      font-size: clamp(1.15rem, 3vw, 1.7rem);
+      font-weight: 900;
+      color: #fff;
+      background: var(--neon-red);
+      display: inline-block;
+      padding: 0.55rem 1.25rem;
+      border-radius: 10px;
+      margin-top: 0.75rem;
+      opacity: 0;
+      transform: scale(0.9);
+      transition: all 0.35s ease;
+      box-shadow: 0 0 30px rgba(255, 30, 66, 0.8);
+    }
+
+    .crash-reason.show {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .error-code {
+      margin-top: 1.25rem;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 0.95rem;
+      color: #ffb3bf;
+      letter-spacing: 0.08em;
+    }
+
+    .crash-countdown {
+      margin-top: 1rem;
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      color: #ffdd57;
+      letter-spacing: 0.1em;
+    }
+
+    /* ==========================================================================
+       SCREEN 6: FINAL REVEAL CELEBRATION
+       ========================================================================== */
+    #screenReveal {
+      background: linear-gradient(135deg, #1b0536 0%, #3a0ca3 45%, #7209b7 75%, #2b0938 100%);
+      overflow: hidden;
+    }
+
+    #celebrationCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .reveal-content {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      max-width: 780px;
+      background: rgba(18, 6, 36, 0.62);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid rgba(255, 215, 0, 0.55);
+      border-radius: 28px;
+      padding: 2.5rem 1.75rem;
+      text-align: center;
+      box-shadow: 0 0 50px rgba(255, 215, 0, 0.25), 0 0 80px rgba(188, 19, 254, 0.35);
+    }
+
+    .gotcha-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 6.5vw, 4rem);
+      font-weight: 900;
+      background: linear-gradient(90deg, #ffd700, #fff4a3, #ff9e00);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.6));
+      line-height: 1.15;
+    }
+
+    .reveal-sub {
+      font-size: clamp(1.05rem, 2.5vw, 1.35rem);
+      color: #f3e8ff;
+      margin-top: 0.75rem;
+      font-weight: 500;
+    }
+
+    .the-end-tag {
+      display: inline-block;
+      margin: 1.2rem 0;
+      padding: 0.35rem 1.1rem;
+      border-radius: 999px;
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      letter-spacing: 0.2em;
+      color: #ffd700;
+      border: 1px solid rgba(255, 215, 0, 0.55);
+      background: rgba(255, 215, 0, 0.12);
+    }
+
+    .motivational-box {
+      margin: 1.5rem auto;
+      padding: 1.5rem;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      line-height: 1.7;
+    }
+
+    .motivational-main {
+      font-family: var(--font-display);
+      font-size: clamp(1rem, 2.4vw, 1.3rem);
+      font-weight: 800;
+      color: #ffd700;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.75rem;
+    }
+
+    .new-year-banner {
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 4vw, 2.25rem);
+      font-weight: 900;
+      color: #fff;
+      text-shadow: 0 0 22px rgba(255, 215, 0, 0.8), 0 0 40px rgba(188, 19, 254, 0.75);
+      margin-top: 1.25rem;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #ffd700, #ff8c00);
+      color: #1c052e;
+      box-shadow: 0 0 26px rgba(255, 215, 0, 0.45);
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 36px rgba(255, 215, 0, 0.7);
+    }
+
+    /* ==========================================================================
+       KEYFRAME ANIMATIONS
+       ========================================================================== */
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.55; transform: scale(0.92); }
+    }
+
+    @keyframes scanMove {
+      0% { top: 4%; }
+      50% { top: 94%; }
+      100% { top: 4%; }
+    }
+
+    @keyframes particlesFloat {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0px); }
+    }
+
+    @keyframes glitchText {
+      0% { transform: translate(0); }
+      20% { transform: translate(-2px, 1px); }
+      40% { transform: translate(2px, -1px); }
+      60% { transform: translate(-1px, -1px); }
+      80% { transform: translate(2px, 1px); }
+      100% { transform: translate(0); }
+    }
+
+    @keyframes screenShake {
+      0%, 100% { transform: translate(0, 0); }
+      25% { transform: translate(-2px, 1px); }
+      50% { transform: translate(2px, -2px); }
+      75% { transform: translate(-1px, 2px); }
+    }
+
+    @keyframes dashboardFlicker {
+      0%, 100% { opacity: 1; }
+      45% { opacity: 0.88; }
+      50% { opacity: 0.65; }
+      55% { opacity: 0.96; }
+    }
+
+    @keyframes redFlashBg {
+      0%, 100% { background-color: rgba(255, 0, 30, 0.08); }
+      50% { background-color: rgba(255, 0, 30, 0.24); }
+    }
+
+    @media (max-width: 600px) {
+      .glass-panel, .reveal-content, .crash-panel {
+        padding: 1.75rem 1.2rem;
+      }
+      .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="cyber-grid"></div>
+
+  <!-- ======================================================================
+       SCREEN 1: WELCOME SCREEN
+       ====================================================================== -->
+  <section id="screenWelcome" class="screen active">
+    <div class="glass-panel">
+      <div class="badge">
+        <span class="badge-dot"></span>
+        <span>NEURAL ORACLE v2.027</span>
+      </div>
+      <h1 class="neon-title" style="font-size: clamp(1.8rem, 5vw, 3.1rem);">
+        PROJECT BHAVISHYA 2027
+      </h1>
+      <p class="subtitle">Discover What Your Future Holds</p>
+
+      <div class="input-group">
+        <label for="userNameInput">Enter Your Name</label>
+        <input
+          type="text"
+          id="userNameInput"
+          class="neon-input"
+          placeholder="e.g., Aarav, Priya, Rahul..."
+          maxlength="40"
+          autocomplete="off"
+        />
+        <div id="nameError" class="error-msg" role="alert"></div>
+      </div>
+
+      <div class="btn-row">
+        <button id="btnStart" class="btn btn-primary" type="button">
+          PREDICT MY FUTURE
+        </button>
+      </div>
+
+      <p class="privacy-note">
+        🔒 100% Private &amp; Client-Side: No data or photos are ever uploaded or stored on any server.
+      </p>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       SCREEN 2: CAMERA & PHOTO CAPTURE
+       ====================================================================== -->
+  <section id="screenCamera" class="screen">
+    <div class="glass-panel">
+      <div class="badge">
+        <span class="badge-dot"></span>
+        <span>BIOMETRIC CALIBRATION</span>
+      </div>
+      <h2 class="neon-title" style="font-size: clamp(1.35rem, 3.5vw, 2rem);">
+        Align Your Face For Scan
+      </h2>
+      <p class="subtitle" id="cameraSubtitle">
+        Requesting camera access for a quick client-side capture.
+      </p>
+
+      <!-- Live Camera Preview OR Fallback Upload -->
+      <div class="media-frame">
+        <video id="cameraVideo" class="mirrored" autoplay playsinline muted></video>
+        <div id="cameraFallback" class="camera-fallback">
+          <p style="font-size: 0.95rem; color: #f0f6ff;">
+            📷 Camera access is unavailable or was denied.
+          </p>
+          <p style="font-size: 0.85rem;">
+            No worries! Upload a local photo from your device to continue.
+          </p>
+          <label for="fileInput" class="file-upload-label">
+            📁 UPLOAD PHOTO
+          </label>
+          <input type="file" id="fileInput" accept="image/*" />
+        </div>
+      </div>
+
+      <div class="btn-row" id="cameraControls">
+        <button id="btnCapture" class="btn btn-primary" type="button">
+          CAPTURE MY PHOTO
+        </button>
+        <label for="fileInputAlt" class="file-upload-label" style="cursor:pointer;">
+          📁 OR UPLOAD PHOTO
+        </label>
+        <input type="file" id="fileInputAlt" accept="image/*" style="display:none;" />
+      </div>
+
+      <!-- Hidden canvas used to capture video frame in memory -->
+      <canvas id="captureCanvas" style="display: none;"></canvas>
+
+      <!-- Captured photo preview section -->
+      <div id="capturedSection">
+        <h3 style="font-family: var(--font-display); font-size: 1rem; color: var(--neon-blue); letter-spacing: 0.06em;">
+          CAPTURED PHOTO READY
+        </h3>
+        <div class="media-frame" style="max-width: 280px; margin-top: 1rem;">
+          <img id="capturedPreview" alt="Captured user photo preview" />
+        </div>
+        <div class="btn-row">
+          <button id="btnRetake" class="btn btn-secondary" type="button">
+            RETAKE
+          </button>
+          <button id="btnStartScan" class="btn btn-primary" type="button">
+            START AI SCAN
+          </button>
+        </div>
+      </div>
+
+      <p class="privacy-note">
+        Your photo stays strictly inside your browser memory and is never uploaded or saved anywhere.
+      </p>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       SCREEN 3: FUTURISTIC PHOTO SCANNING
+       ====================================================================== -->
+  <section id="screenScan" class="screen">
+    <div class="glass-panel">
+      <div class="badge">
+        <span class="badge-dot"></span>
+        <span>AI ANALYSIS IN PROGRESS</span>
+      </div>
+      <h2 class="neon-title" style="font-size: clamp(1.3rem, 3.5vw, 1.9rem);">
+        Scanning Destiny Matrix
+      </h2>
+
+      <div class="scan-container">
+        <img id="scanImage" alt="Scanning preview" />
+        <div class="scan-particles"></div>
+        <div class="scan-line"></div>
+        <div class="corner tl"></div>
+        <div class="corner tr"></div>
+        <div class="corner bl"></div>
+        <div class="corner br"></div>
+      </div>
+
+      <div id="scanStatus" class="scan-status">Initializing AI...</div>
+      <div class="progress-track">
+        <div id="scanProgressBar" class="progress-fill"></div>
+      </div>
+      <div id="scanPercent" class="progress-percent">0%</div>
+
+      <p class="privacy-note">
+        Note: This is a fictional entertainment simulation and does not actually analyze your photograph, personality, or future.
+      </p>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       SCREEN 4: FUTURE PREDICTION DASHBOARD
+       ====================================================================== -->
+  <section id="screenDashboard" class="screen">
+    <div id="dashboardPanel" class="glass-panel wide">
+      <div class="badge">
+        <span class="badge-dot"></span>
+        <span>ORACLE REPORT GENERATED</span>
+      </div>
+      <h2 id="dashboardTitle" class="neon-title" style="font-size: clamp(1.4rem, 4vw, 2.3rem);">
+        2027 FUTURE REPORT FOR USER
+      </h2>
+      <p id="dashboardStatus" class="subtitle dashboard-status" style="color: var(--neon-blue); font-family: var(--font-display); font-size: 0.95rem; min-height: 1.5rem;">
+        YOUR 2027 DESTINY IS LOADING...
+      </p>
+
+      <div id="dashboardGrid" class="dashboard-grid">
+        <!-- Populated dynamically via JavaScript -->
+      </div>
+
+      <p class="privacy-note" style="margin-top: 1.75rem;">
+        Disclaimer: These are fictional, randomly generated values created purely for entertainment purposes.
+      </p>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       SCREEN 5: SYSTEM CRASH – DRAMATIC PRANK
+       ====================================================================== -->
+  <section id="screenCrash" class="screen">
+    <div class="crash-panel">
+      <div class="warning-icon">⚠️</div>
+      <h2 class="crash-heading">SYSTEM FAILURE DETECTED!</h2>
+
+      <div id="crashLog" class="crash-log"></div>
+
+      <div id="crashReason" class="crash-reason">
+        ERROR REASON: YOUR BAD LUCK!
+      </div>
+
+      <div class="error-code">
+        ERROR CODE: <strong>BHAVISHYA_2027_LUCK_FAILURE</strong>
+      </div>
+
+      <div id="crashCountdown" class="crash-countdown"></div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       SCREEN 6: FINAL REVEAL CELEBRATION
+       ====================================================================== -->
+  <section id="screenReveal" class="screen">
+    <canvas id="celebrationCanvas"></canvas>
+
+    <div class="reveal-content">
+      <h1 class="gotcha-title">😂 GOTCHA!</h1>
+      <p class="reveal-sub">Your future cannot be predicted by a machine!</p>
+      <div class="the-end-tag">THE END</div>
+
+      <div class="motivational-box">
+        <p class="motivational-main">
+          THE FUTURE IS IN YOUR HANDS, NOT IN ANY PREDICTION.
+        </p>
+        <p style="color: #f3e8ff; font-size: 1.05rem;">
+          Turn your bad luck into good luck.
+        </p>
+        <p style="color: #f3e8ff; font-size: 1.05rem;">
+          Work hard, dream big, and make 2027 your year!
+        </p>
+      </div>
+
+      <div class="new-year-banner">🎉 HAPPY NEW YEAR 2027! 🎉</div>
+
+      <div class="btn-row" style="margin-top: 2rem;">
+        <button id="btnSoundToggle" class="btn btn-secondary" type="button">
+          🔊 SOUND: ON
+        </button>
+        <button id="btnRestart" class="btn btn-gold" type="button">
+          RESTART EXPERIENCE
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    /* ==========================================================================
+       APP STATE & DOM REFERENCES
+       ========================================================================== */
+    const state = {
+      userName: '',
+      photoDataUrl: '',
+      stream: null,
+      timeouts: [],
+      intervals: [],
+      audioCtx: null,
+      musicInterval: null,
+      soundEnabled: true,
+      animationFrameId: null,
+      fireworks: [],
+      confetti: []
+    };
+
+    const screens = {
+      welcome: document.getElementById('screenWelcome'),
+      camera: document.getElementById('screenCamera'),
+      scan: document.getElementById('screenScan'),
+      dashboard: document.getElementById('screenDashboard'),
+      crash: document.getElementById('screenCrash'),
+      reveal: document.getElementById('screenReveal')
+    };
+
+    const els = {
+      userNameInput: document.getElementById('userNameInput'),
+      nameError: document.getElementById('nameError'),
+      btnStart: document.getElementById('btnStart'),
+      cameraSubtitle: document.getElementById('cameraSubtitle'),
+      cameraVideo: document.getElementById('cameraVideo'),
+      cameraFallback: document.getElementById('cameraFallback'),
+      cameraControls: document.getElementById('cameraControls'),
+      btnCapture: document.getElementById('btnCapture'),
+      fileInput: document.getElementById('fileInput'),
+      fileInputAlt: document.getElementById('fileInputAlt'),
+      captureCanvas: document.getElementById('captureCanvas'),
+      capturedSection: document.getElementById('capturedSection'),
+      capturedPreview: document.getElementById('capturedPreview'),
+      btnRetake: document.getElementById('btnRetake'),
+      btnStartScan: document.getElementById('btnStartScan'),
+      scanImage: document.getElementById('scanImage'),
+      scanStatus: document.getElementById('scanStatus'),
+      scanProgressBar: document.getElementById('scanProgressBar'),
+      scanPercent: document.getElementById('scanPercent'),
+      dashboardPanel: document.getElementById('dashboardPanel'),
+      dashboardTitle: document.getElementById('dashboardTitle'),
+      dashboardStatus: document.getElementById('dashboardStatus'),
+      dashboardGrid: document.getElementById('dashboardGrid'),
+      crashLog: document.getElementById('crashLog'),
+      crashReason: document.getElementById('crashReason'),
+      crashCountdown: document.getElementById('crashCountdown'),
+      celebrationCanvas: document.getElementById('celebrationCanvas'),
+      btnSoundToggle: document.getElementById('btnSoundToggle'),
+      btnRestart: document.getElementById('btnRestart')
+    };
+
+    /* Helper: Track timeouts and intervals cleanly to prevent duplicates */
+    function addTimeout(fn, delay) {
+      const id = setTimeout(fn, delay);
+      state.timeouts.push(id);
+      return id;
+    }
+
+    function addInterval(fn, delay) {
+      const id = setInterval(fn, delay);
+      state.intervals.push(id);
+      return id;
+    }
+
+    /* Helper: Clear all active timers safely */
+    function clearAllTimers() {
+      state.timeouts.forEach((id) => clearTimeout(id));
+      state.intervals.forEach((id) => clearInterval(id));
+      state.timeouts = [];
+      state.intervals = [];
+    }
+
+    /* Helper: Switch active screen cleanly */
+    function showScreen(name) {
+      if (name !== 'camera') {
+        stopCameraStream();
+      }
+      Object.values(screens).forEach((sec) => sec.classList.remove('active'));
+      if (screens[name]) {
+        screens[name].classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    /* ==========================================================================
+       SCREEN 1: WELCOME LOGIC
+       ========================================================================== */
+    function handleWelcomeSubmit() {
+      const value = els.userNameInput.value.trim();
+      if (!value) {
+        els.nameError.textContent = 'Please enter your name before predicting your future.';
+        els.userNameInput.focus();
+        return;
+      }
+      els.nameError.textContent = '';
+      state.userName = value;
+      showScreen('camera');
+      initCamera();
+    }
+
+    els.btnStart.addEventListener('click', handleWelcomeSubmit);
+    els.userNameInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') handleWelcomeSubmit();
+      if (els.nameError.textContent) els.nameError.textContent = '';
+    });
+
+    /* ==========================================================================
+       SCREEN 2: CAMERA & PHOTO CAPTURE LOGIC
+       ========================================================================== */
+    async function initCamera() {
+      els.capturedSection.classList.remove('active');
+      els.cameraFallback.classList.remove('active');
+      els.cameraVideo.style.display = 'block';
+      els.cameraControls.style.display = 'flex';
+      els.cameraSubtitle.textContent = 'Requesting camera access for a quick client-side capture.';
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        showCameraFallback('Camera API is not supported on this browser.');
+        return;
+      }
+
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: 'user' },
+          audio: false
+        });
+        state.stream = stream;
+        els.cameraVideo.srcObject = stream;
+        els.cameraSubtitle.textContent = 'Position your face inside the frame and click capture.';
+      } catch (err) {
+        showCameraFallback('Camera access denied or unavailable. You can upload a photo instead.');
+      }
+    }
+
+    function showCameraFallback(msg) {
+      stopCameraStream();
+      els.cameraVideo.style.display = 'none';
+      els.cameraControls.style.display = 'none';
+      els.cameraFallback.classList.add('active');
+      els.cameraSubtitle.textContent = msg;
+    }
+
+    function stopCameraStream() {
+      if (state.stream) {
+        state.stream.getTracks().forEach((track) => track.stop());
+        state.stream = null;
+      }
+      if (els.cameraVideo.srcObject) {
+        els.cameraVideo.srcObject = null;
+      }
+    }
+
+    function setCapturedPhoto(dataUrl) {
+      state.photoDataUrl = dataUrl;
+      els.capturedPreview.src = dataUrl;
+      els.capturedSection.classList.add('active');
+      stopCameraStream();
+      els.capturedSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    els.btnCapture.addEventListener('click', () => {
+      if (!state.stream) {
+        showCameraFallback('Camera is not active. Please upload a photo instead.');
+        return;
+      }
+      const video = els.cameraVideo;
+      const canvas = els.captureCanvas;
+      canvas.width = video.videoWidth || 640;
+      canvas.height = video.videoHeight || 480;
+      const ctx = canvas.getContext('2d');
+      // Mirror horizontally to match preview
+      ctx.translate(canvas.width, 0);
+      ctx.scale(-1, 1);
+      ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+      const dataUrl = canvas.toDataURL('image/png');
+      setCapturedPhoto(dataUrl);
+    });
+
+    function handleFileUpload(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        if (ev.target && ev.target.result) {
+          setCapturedPhoto(ev.target.result);
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    els.fileInput.addEventListener('change', handleFileUpload);
+    els.fileInputAlt.addEventListener('change', handleFileUpload);
+
+    els.btnRetake.addEventListener('click', () => {
+      state.photoDataUrl = '';
+      els.fileInput.value = '';
+      els.fileInputAlt.value = '';
+      initCamera();
+    });
+
+    els.btnStartScan.addEventListener('click', () => {
+      if (!state.photoDataUrl) return;
+      startScanningScreen();
+    });
+
+    /* ==========================================================================
+       SCREEN 3: FUTURISTIC PHOTO SCANNING
+       ========================================================================== */
+    function startScanningScreen() {
+      els.scanImage.src = state.photoDataUrl;
+      els.scanProgressBar.style.width = '0%';
+      els.scanPercent.textContent = '0%';
+      els.scanStatus.textContent = 'Initializing AI...';
+      showScreen('scan');
+
+      const messages = [
+        { at: 0, text: 'Initializing AI...' },
+        { at: 18, text: 'Detecting facial features...' },
+        { at: 36, text: 'Analysing personality...' },
+        { at: 54, text: 'Calculating luck...' },
+        { at: 72, text: 'Predicting future possibilities...' },
+        { at: 88, text: 'Generating 2027 report...' }
+      ];
+
+      let progress = 0;
+      const intervalId = setInterval(() => {
+        progress += 2;
+        if (progress > 100) progress = 100;
+
+        els.scanProgressBar.style.width = progress + '%';
+        els.scanPercent.textContent = progress + '%';
+
+        for (let i = messages.length - 1; i >= 0; i--) {
+          if (progress >= messages[i].at) {
+            els.scanStatus.textContent = messages[i].text;
+            break;
+          }
+        }
+
+        if (progress >= 100) {
+          clearInterval(intervalId);
+          addTimeout(startDashboardScreen, 450);
+        }
+      }, 85);
+
+      state.intervals.push(intervalId);
+    }
+
+    /* ==========================================================================
+       SCREEN 4: FUTURE PREDICTION DASHBOARD (45s CONTINUOUS FLUCTUATION)
+       ========================================================================== */
+    function randomInt(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    function formatIndianMoney(num) {
+      if (num >= 10000000) {
+        const crores = num / 10000000;
+        const formatted = crores % 1 === 0 ? crores.toFixed(0) : crores.toFixed(2);
+        return `₹${formatted} crore`;
+      }
+      if (num >= 100000) {
+        const lakhs = num / 100000;
+        const formatted = lakhs % 1 === 0 ? lakhs.toFixed(0) : lakhs.toFixed(2);
+        return `₹${formatted} lakh`;
+      }
+      return '₹' + Math.round(num).toLocaleString('en-IN');
+    }
+
+    function randomMoneyValue() {
+      // Weighted tiers so values jump wildly from thousands to lakhs to crores
+      const tier = Math.random();
+      if (tier < 0.25) return randomInt(5000, 99000);
+      if (tier < 0.6) return randomInt(1, 99) * 100000;
+      return randomInt(1, 100) * 10000000;
+    }
+
+    function startDashboardScreen() {
+      clearAllTimers();
+      els.dashboardPanel.classList.remove('warning-mode');
+      els.dashboardStatus.classList.remove('warning-text');
+      els.dashboardStatus.textContent = 'YOUR 2027 DESTINY IS LOADING...';
+      els.dashboardTitle.textContent = `2027 FUTURE REPORT FOR ${state.userName.toUpperCase()}`;
+      showScreen('dashboard');
+
+      const metrics = [
+        {
+          label: 'Luck',
+          icon: '🍀',
+          min: 0,
+          max: 100,
+          color: '#00f3ff',
+          nextValue: () => randomInt(0, 100),
+          format: (v) => `${Math.round(v)}%`
+        },
+        {
+          label: 'Trips & Adventures',
+          icon: '✈️',
+          min: 0,
+          max: 10,
+          color: '#bc13fe',
+          nextValue: () => randomInt(0, 10),
+          format: (v) => `${Math.round(v)}`
+        },
+        {
+          label: 'Money Prediction',
+          icon: '💰',
+          min: 0,
+          max: 1000000000,
+          color: '#ffd700',
+          nextValue: randomMoneyValue,
+          format: (v) => formatIndianMoney(v)
+        },
+        {
+          label: 'Study Success',
+          icon: '📚',
+          min: 0,
+          max: 100,
+          color: '#00ff9d',
+          nextValue: () => randomInt(0, 100),
+          format: (v) => `${Math.round(v)}%`
+        },
+        {
+          label: 'Happiness',
+          icon: '😄',
+          min: 0,
+          max: 100,
+          color: '#ff66c4',
+          nextValue: () => randomInt(0, 100),
+          format: (v) => `${Math.round(v)}%`
+        },
+        {
+          label: 'Friendship',
+          icon: '🤝',
+          min: 0,
+          max: 100,
+          color: '#ff9e00',
+          nextValue: () => randomInt(0, 100),
+          format: (v) => `${Math.round(v)}%`
+        },
+        {
+          label: 'New Opportunities',
+          icon: '🚀',
+          min: 0,
+          max: 100,
+          color: '#38bdf8',
+          nextValue: () => randomInt(0, 100),
+          format: (v) => `${Math.round(v)}%`
+        },
+        {
+          label: 'Unexpected Surprises',
+          icon: '🎁',
+          min: 0,
+          max: 100,
+          color: '#c084fc',
+          nextValue: () => randomInt(0, 100),
+          format: (v) => `${Math.round(v)}%`
+        }
+      ];
+
+      els.dashboardGrid.innerHTML = '';
+      const cardRefs = metrics.map((m) => {
+        const card = document.createElement('div');
+        card.className = 'stat-card';
+        card.style.setProperty('--card-accent', m.color);
+        const initialVal = m.nextValue();
+        const initialPct = Math.min((initialVal / m.max) * 100, 100);
+        card.innerHTML = `
+          <div class="stat-label">
+            <span>${m.label}</span>
+            <span>${m.icon}</span>
+          </div>
+          <div class="stat-value">${m.format(initialVal)}</div>
+          <div class="stat-bar-bg">
+            <div class="stat-bar-fill" style="width: ${initialPct}%"></div>
+          </div>
+        `;
+        els.dashboardGrid.appendChild(card);
+        return {
+          metric: m,
+          valEl: card.querySelector('.stat-value'),
+          barEl: card.querySelector('.stat-bar-fill')
+        };
+      });
+
+      function updateMetric(ref) {
+        const val = ref.metric.nextValue();
+        ref.valEl.textContent = ref.metric.format(val);
+        const pct = Math.min((val / ref.metric.max) * 100, 100);
+        ref.barEl.style.width = `${pct}%`;
+      }
+
+      // Helper to run independent fluctuations at a given base speed (ms)
+      let fluctuationIntervals = [];
+      function startFluctuations(baseMs, jitterMs) {
+        fluctuationIntervals.forEach((id) => clearInterval(id));
+        fluctuationIntervals = [];
+        cardRefs.forEach((ref) => {
+          const delay = baseMs + randomInt(-jitterMs, jitterMs);
+          const id = addInterval(() => updateMetric(ref), Math.max(85, delay));
+          fluctuationIntervals.push(id);
+        });
+      }
+
+      // 0–10s: Initial continuous independent fluctuations (~190ms)
+      startFluctuations(190, 20);
+
+      // 10–25s: Slightly faster fluctuations + status message cycling
+      addTimeout(() => {
+        startFluctuations(145, 20);
+        const phase1Msgs = [
+          'Calculating destiny...',
+          'Analysing luck percentage...',
+          'Searching future possibilities...',
+          'Predicting financial status...'
+        ];
+        let i = 0;
+        els.dashboardStatus.textContent = phase1Msgs[i++];
+        addInterval(() => {
+          if (i < phase1Msgs.length) {
+            els.dashboardStatus.textContent = phase1Msgs[i++];
+          } else {
+            i = 0;
+            els.dashboardStatus.textContent = phase1Msgs[i++];
+          }
+        }, 3500);
+      }, 10000);
+
+      // 25–40s: Chaotic faster calculations + unstable status messages
+      addTimeout(() => {
+        startFluctuations(105, 15);
+        const phase2Msgs = [
+          'Multiple future possibilities detected...',
+          'Luck index unstable...',
+          'Unexpected results found...',
+          'Recalculating destiny...'
+        ];
+        let j = 0;
+        els.dashboardStatus.textContent = phase2Msgs[j++];
+        addInterval(() => {
+          els.dashboardStatus.textContent = phase2Msgs[j % phase2Msgs.length];
+          j++;
+        }, 3500);
+      }, 25000);
+
+      // 40–45s: Critical warning effects, flickering & red tint
+      addTimeout(() => {
+        els.dashboardPanel.classList.add('warning-mode');
+        els.dashboardStatus.classList.add('warning-text');
+        const warningMsgs = [
+          'CRITICAL WARNING!',
+          'Destiny calculation overloaded!',
+          'System stability decreasing...'
+        ];
+        let k = 0;
+        els.dashboardStatus.textContent = warningMsgs[k++];
+        addInterval(() => {
+          els.dashboardStatus.textContent = warningMsgs[k % warningMsgs.length];
+          k++;
+        }, 1600);
+      }, 40000);
+
+      // At 45s: Stop all number animations & transition immediately to Crash Screen
+      addTimeout(() => {
+        clearAllTimers();
+        els.dashboardPanel.classList.remove('warning-mode');
+        els.dashboardStatus.classList.remove('warning-text');
+        startCrashScreen();
+      }, 45000);
+    }
+
+    /* ==========================================================================
+       SCREEN 5: SYSTEM CRASH PRANK (~15s TOTAL)
+       ========================================================================== */
+    function startCrashScreen() {
+      clearAllTimers();
+      els.crashLog.innerHTML = '';
+      els.crashReason.classList.remove('show');
+      els.crashCountdown.textContent = '';
+      showScreen('crash');
+
+      const lines = [
+        '> SYSTEM FAILURE DETECTED!',
+        '> Unexpected error detected...',
+        '> Your future prediction encountered a critical problem.',
+        '> Luck calculation failed.',
+        '> Destiny database disconnected.',
+        '> System stability: 0%'
+      ];
+
+      lines.forEach((line, idx) => {
+        addTimeout(() => {
+          const div = document.createElement('div');
+          div.textContent = line;
+          els.crashLog.appendChild(div);
+        }, idx * 800);
+      });
+
+      const reasonDelay = lines.length * 800 + 400;
+      addTimeout(() => {
+        els.crashReason.classList.add('show');
+        els.crashCountdown.textContent = 'SYSTEM HALTED...';
+      }, reasonDelay);
+
+      // Keep crash screen visible for ~10 seconds after the dramatic reveal
+      addTimeout(() => {
+        els.crashCountdown.textContent = 'REBOOTING REALITY IN 3...';
+      }, reasonDelay + 7000);
+      addTimeout(() => {
+        els.crashCountdown.textContent = 'REBOOTING REALITY IN 2...';
+      }, reasonDelay + 8000);
+      addTimeout(() => {
+        els.crashCountdown.textContent = 'REBOOTING REALITY IN 1...';
+      }, reasonDelay + 9000);
+      addTimeout(() => {
+        startRevealScreen();
+      }, reasonDelay + 10000);
+    }
+
+    /* ==========================================================================
+       SCREEN 6: FINAL REVEAL CELEBRATION (FIREWORKS, CONFETTI, WEB AUDIO)
+       ========================================================================== */
+    function startRevealScreen() {
+      clearAllTimers();
+      showScreen('reveal');
+      initCelebrationCanvas();
+      if (state.soundEnabled) {
+        startCelebrationMusic();
+      }
+      updateSoundButton();
+    }
+
+    function updateSoundButton() {
+      els.btnSoundToggle.textContent = state.soundEnabled ? '🔊 SOUND: ON' : '🔇 SOUND: OFF';
+    }
+
+    /* Synthesized cheerful celebration fanfare using Web Audio API */
+    function playNote(freq, startTime, duration, volume = 0.08) {
+      if (!state.audioCtx) return;
+      const osc = state.audioCtx.createOscillator();
+      const gain = state.audioCtx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(freq, startTime);
+      gain.gain.setValueAtTime(volume, startTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
+      osc.connect(gain);
+      gain.connect(state.audioCtx.destination);
+      osc.start(startTime);
+      osc.stop(startTime + duration);
+    }
+
+    function playFanfareLoop() {
+      if (!state.soundEnabled || !state.audioCtx) return;
+      const now = state.audioCtx.currentTime;
+      const melody = [
+        { f: 523.25, t: 0.0, d: 0.2 },  // C5
+        { f: 659.25, t: 0.22, d: 0.2 }, // E5
+        { f: 783.99, t: 0.44, d: 0.25 },// G5
+        { f: 1046.5, t: 0.72, d: 0.5 }, // C6
+        { f: 783.99, t: 1.3, d: 0.22 }, // G5
+        { f: 880.0, t: 1.55, d: 0.22 }, // A5
+        { f: 1046.5, t: 1.8, d: 0.6 }   // C6
+      ];
+      melody.forEach((n) => playNote(n.f, now + n.t, n.d));
+    }
+
+    function startCelebrationMusic() {
+      try {
+        if (!state.audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass) return;
+          state.audioCtx = new AudioContextClass();
+        }
+        if (state.audioCtx.state === 'suspended') {
+          state.audioCtx.resume();
+        }
+        stopCelebrationMusic();
+        playFanfareLoop();
+        state.musicInterval = setInterval(playFanfareLoop, 3000);
+      } catch (err) {
+        // Ignore audio errors if browser blocks autoplay
+      }
+    }
+
+    function stopCelebrationMusic() {
+      if (state.musicInterval) {
+        clearInterval(state.musicInterval);
+        state.musicInterval = null;
+      }
+    }
+
+    els.btnSoundToggle.addEventListener('click', () => {
+      state.soundEnabled = !state.soundEnabled;
+      updateSoundButton();
+      if (state.soundEnabled) {
+        startCelebrationMusic();
+      } else {
+        stopCelebrationMusic();
+      }
+    });
+
+    /* Canvas Fireworks & Confetti Engine */
+    function initCelebrationCanvas() {
+      const canvas = els.celebrationCanvas;
+      const ctx = canvas.getContext('2d');
+
+      function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      const colors = ['#ffd700', '#00f3ff', '#bc13fe', '#ff4d94', '#00ff9d', '#ffffff'];
+      state.fireworks = [];
+      state.confetti = [];
+
+      // Create colorful falling confetti
+      for (let i = 0; i < 90; i++) {
+        state.confetti.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height - canvas.height,
+          w: Math.random() * 9 + 5,
+          h: Math.random() * 5 + 3,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          speedY: Math.random() * 2.5 + 1.5,
+          speedX: (Math.random() - 0.5) * 1.6,
+          rot: Math.random() * Math.PI * 2,
+          rotSpeed: (Math.random() - 0.5) * 0.12
+        });
+      }
+
+      function spawnFirework() {
+        const cx = Math.random() * canvas.width * 0.8 + canvas.width * 0.1;
+        const cy = Math.random() * canvas.height * 0.45 + 60;
+        const color = colors[Math.floor(Math.random() * colors.length)];
+        for (let i = 0; i < 36; i++) {
+          const angle = (Math.PI * 2 * i) / 36;
+          const speed = Math.random() * 3.8 + 1.2;
+          state.fireworks.push({
+            x: cx,
+            y: cy,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            alpha: 1,
+            color
+          });
+        }
+      }
+
+      spawnFirework();
+      addInterval(spawnFirework, 1100);
+
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        // Draw fireworks
+        for (let i = state.fireworks.length - 1; i >= 0; i--) {
+          const p = state.fireworks[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.04; // gravity
+          p.alpha -= 0.014;
+          if (p.alpha <= 0) {
+            state.fireworks.splice(i, 1);
+            continue;
+          }
+          ctx.globalAlpha = p.alpha;
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 2.8, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Draw confetti
+        ctx.globalAlpha = 1;
+        state.confetti.forEach((c) => {
+          c.y += c.speedY;
+          c.x += c.speedX;
+          c.rot += c.rotSpeed;
+          if (c.y > canvas.height + 20) {
+            c.y = -20;
+            c.x = Math.random() * canvas.width;
+          }
+          ctx.save();
+          ctx.translate(c.x, c.y);
+          ctx.rotate(c.rot);
+          ctx.fillStyle = c.color;
+          ctx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
+          ctx.restore();
+        });
+
+        state.animationFrameId = requestAnimationFrame(animate);
+      }
+      if (state.animationFrameId) cancelAnimationFrame(state.animationFrameId);
+      animate();
+    }
+
+    function stopCelebrationCanvas() {
+      if (state.animationFrameId) {
+        cancelAnimationFrame(state.animationFrameId);
+        state.animationFrameId = null;
+      }
+      const ctx = els.celebrationCanvas.getContext('2d');
+      ctx.clearRect(0, 0, els.celebrationCanvas.width, els.celebrationCanvas.height);
+    }
+
+    /* ==========================================================================
+       RESTART EXPERIENCE
+       ========================================================================== */
+    els.btnRestart.addEventListener('click', () => {
+      clearAllTimers();
+      stopCameraStream();
+      stopCelebrationMusic();
+      stopCelebrationCanvas();
+      els.dashboardPanel.classList.remove('warning-mode');
+      els.dashboardStatus.classList.remove('warning-text');
+      els.dashboardStatus.textContent = 'YOUR 2027 DESTINY IS LOADING...';
+      state.userName = '';
+      state.photoDataUrl = '';
+      els.userNameInput.value = '';
+      els.nameError.textContent = '';
+      els.fileInput.value = '';
+      els.fileInputAlt.value = '';
+      els.capturedSection.classList.remove('active');
+      showScreen('welcome');
+    });
+  </script>
+</body>
+</html>
